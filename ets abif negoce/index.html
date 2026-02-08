@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abif Négoce | Import Export & Logistique</title>
+
+<style>
+:root{
+  --primary:#0b3c88;
+  --secondary:#f59e0b;
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --text:#1e293b;
+}
+body.dark{
+  --bg:#0f172a;
+  --card:#1e293b;
+  --text:#e5e7eb;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial}
+body{background:var(--bg);color:var(--text);transition:.3s}
+
+/* NAVBAR */
+nav{
+  position:fixed;top:0;width:100%;
+  background:#0b3c88;color:white;
+  padding:15px 40px;
+  display:flex;justify-content:space-between;
+  z-index:1000;
+}
+nav ul{display:flex;gap:20px;list-style:none}
+nav li{cursor:pointer}
+nav li:hover{color:var(--secondary)}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:
+  linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+  url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7");
+  background-size:cover;background-position:center;
+  display:flex;align-items:center;padding:60px;color:white;
+}
+.hero h1{font-size:3rem}
+.hero p{margin:20px 0;font-size:1.2rem}
+.hero button{
+  padding:14px 30px;border:none;
+  background:var(--secondary);
+  border-radius:30px;cursor:pointer;
+}
+
+/* SECTIONS */
+section{padding:90px 60px}
+.title{text-align:center;font-size:2.3rem;color:var(--primary);margin-bottom:50px}
+
+/* GRID & CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px}
+.card{
+  background:var(--card);border-radius:15px;
+  box-shadow:0 15px 30px rgba(0,0,0,.1);
+  overflow:hidden;transition:.3s;
+}
+.card:hover{transform:translateY(-6px)}
+.card img{width:100%;height:180px;object-fit:cover}
+.card div{padding:20px}
+
+/* FORM */
+form{max-width:700px;margin:auto;display:grid;gap:15px}
+input,textarea,select{
+  padding:12px;border-radius:8px;border:1px solid #ccc
+}
+form button{
+  background:var(--primary);color:white;
+  padding:12px;border:none;border-radius:25px;
+  cursor:pointer;
+}
+
+/* TEAM */
+.team img{width:110px;height:110px;border-radius:50%;object-fit:cover}
+.pdg{border:3px solid var(--secondary)}
+
+/* MAP */
+.map iframe{width:100%;height:350px;border-radius:15px;border:none}
+
+/* WHATSAPP */
+.whatsapp{
+  position:fixed;bottom:25px;right:25px;
+  background:#25D366;color:white;
+  padding:15px 18px;border-radius:50%;
+  font-size:26px;text-decoration:none;
+  box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+
+/* FOOTER */
+footer{background:#020617;color:white;text-align:center;padding:25px}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <strong>ABIF NÉGOCE</strong>
+  <ul>
+    <li onclick="go('home')">Accueil</li>
+    <li onclick="go('services')">Services</li>
+    <li onclick="go('solutions')">Solutions</li>
+    <li onclick="go('about')">À propos</li>
+    <li onclick="go('contact')">Contact</li>
+    <li onclick="toggleTheme()">🌙</li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div>
+    <h1>Import – Export & Logistique Internationale</h1>
+    <p>Transit, transport et solutions douanières fiables à l’échelle mondiale</p>
+    <button onclick="go('contact')">Demander un devis</button>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+<h2 class="title">Nos Services</h2>
+<div class="grid">
+  <div class="card"><img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec"><div><h3>Transport Maritime</h3><p>Conteneurs FCL / LCL import-export.</p></div></div>
+  <div class="card"><img src="avion.jpg"><div><h3>Transport Aérien</h3><p>Marchandises urgentes & sensibles.</p></div></div>
+  <div class="card"><img src="gens.jpg"><div><h3>Transit & Douane</h3><p>Dédouanement conforme & rapide.</p></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d"><div><h3>Entreposage</h3><p>Stockage sécurisé & distribution.</p></div></div>
+</div>
+</section>
+
+<!-- SOLUTIONS -->
+<section id="solutions">
+<h2 class="title">Solutions Import / Export</h2>
+<div class="grid">
+  <div class="card"><div><h3>Import clé en main</h3><p>Du port à votre entrepôt.</p></div></div>
+  <div class="card"><div><h3>Export international</h3><p>Formalités & transport complet.</p></div></div>
+  <div class="card"><div><h3>Transit portuaire</h3><p>Gestion port & documents.</p></div></div>
+  <div class="card"><div><h3>Logistique projet</h3><p>Machines & cargaisons spéciales.</p></div></div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2 class="title">Notre Équipe</h2>
+<div class="grid team">
+  <div class="card pdg"><div style="text-align:center">
+    <img src="dona.jpg">
+    <h3>TAGNE DONATIEN</h3>
+    <p><strong>Fondateur & PDG</strong></p>
+  </div></div>
+  <div class="card"><div style="text-align:center"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12"><p>Responsable Transit</p></div></div>
+  <div class="card"><div style="text-align:center"><img src="dada.jpg"><p>Responsable Resource Humaine</p></div></div>
+  <div class="card"><div style="text-align:center"><img src="james2.jpg"><p>Responsable Declaration et Informatique</p></div></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2 class="title">Contact & Devis</h2>
+
+<form id="quoteForm">
+  <input name="name" placeholder="Nom complet" required>
+  <input name="email" type="email" placeholder="Email" required>
+  <input name="phone" placeholder="Téléphone" required>
+  <select name="service" required>
+    <option value="">Type de service</option>
+    <option>Import</option>
+    <option>Export</option>
+    <option>Transit</option>
+    <option>Logistique</option>
+  </select>
+  <textarea name="message" placeholder="Détails de votre demande" rows="4"></textarea>
+  <button type="submit">Envoyer la demande</button>
+</form>
+
+<div class="map" style="margin-top:50px">
+  <iframe src="https://www.google.com/maps?q=Douala,Cameroun&output=embed"></iframe>
+</div>
+</section>
+
+<footer>
+© 2026 Abif Négoce – Import • Export • Logistique Internationale
+</footer>
+
+<!-- WHATSAPP -->
+<a class="whatsapp" onclick="openWhatsApp()">💬</a>
+
+<!-- EMAILJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+(function(){
+  emailjs.init("PUBLIC_KEY_EMAILJS"); // 🔴 À REMPLACER
+})();
+</script>
+
+<script>
+function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+function toggleTheme(){document.body.classList.toggle("dark")}
+
+/* EMAIL */
+document.getElementById("quoteForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  emailjs.sendForm(
+    "SERVICE_ID_EMAILJS",   // 🔴 À REMPLACER
+    "TEMPLATE_ID_EMAILJS",  // 🔴 À REMPLACER
+    this
+  ).then(
+    ()=>{alert("✅ Demande envoyée avec succès");this.reset()},
+    ()=>{alert("❌ Erreur lors de l’envoi")}
+  );
+});
+
+/* WHATSAPP */
+function openWhatsApp(){
+  const phone="237650420929"; // 🔴 NUMÉRO À REMPLACER
+  const msg=`Bonjour Abif Négoce,
+Je souhaite un devis import/export.
+
+Nom :
+Téléphone :
+Service :
+Détails :`;
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
+}
+</script>
+
+</body>
+</html>
